@@ -12,6 +12,13 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+// Studio — the architect redesign (isolated from the legacy portfolio).
+Route::prefix('studio')->group(function () {
+    Route::get('/', function () {
+        return Inertia::render('Studio/Index');
+    })->name('studio.index');
+});
+
 // Route::get('/dev', function () {
 //     return Inertia::render('Dev/Index');
 // })->name('dev');

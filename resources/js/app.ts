@@ -1,4 +1,5 @@
 import '../css/app.css';
+import '../css/studio.css';
 
 import { createInertiaApp } from '@inertiajs/svelte';
 import { mount } from 'svelte';

@@ -1,0 +1,117 @@
+/*
+  Studio theme — the "architect" redesign, served at /studio.
+  Fully scoped under `.studio` so it never touches the legacy portfolio
+  (Welcome, /dev, /oss, /talks). Tokens, fonts, and base styles all nest
+  under the scope; nothing here is a bare element or global utility.
+*/
+
+@import '@fontsource/monaspace-neon';
+
+.studio {
+    --ink: #14161b;
+    --paper: #f4f3ee;
+    --panel: #eceae1;
+    --muted: #6b6f76;
+    --rule: rgba(20, 22, 27, 0.14);
+    --accent: #3a3aff;
+
+    --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Monaspace Neon', ui-monospace, 'SFMono-Regular', monospace;
+
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01';
+    -webkit-font-smoothing: antialiased;
+}
+
+:global(.dark) .studio {
+    --ink: #ece9e1;
+    --paper: #0c0d11;
+    --panel: #15171d;
+    --muted: #8b8f98;
+    --rule: rgba(236, 233, 225, 0.16);
+    --accent: #9b9bff;
+}
+
+.studio .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+}
+
+.studio .mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.studio .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.studio .rule {
+    border-color: var(--rule);
+}
+
+.studio .accent {
+    color: var(--accent);
+}
+
+/* Big editorial index links: number + label, hairline divider, slide on hover. */
+.studio .index-row {
+    border-top: 1px solid var(--rule);
+    transition:
+        padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.25s ease;
+}
+
+.studio .index-row:last-child {
+    border-bottom: 1px solid var(--rule);
+}
+
+.studio .index-row:hover {
+    padding-left: 1.25rem;
+    color: var(--accent);
+}
+
+.studio .index-row .arrow {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.studio .index-row:hover .arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.studio .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 0.3s ease;
+}
+
+.studio .link-underline:hover {
+    background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio .index-row,
+    .studio .index-row .arrow,
+    .studio .link-underline {
+        transition: none;
+    }
+}
